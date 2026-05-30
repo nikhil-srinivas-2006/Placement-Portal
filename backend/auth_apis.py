@@ -46,7 +46,7 @@ class LogoutUser(Resource):
 class RegisterUser(Resource):
     def post(self):
         user_cred = request.get_json()
-        if not user_cred or not user_cred.get('username') or not user_cred.get('password') or not user_cred.get('email'):
+        if not user_cred or not user_cred.get('username') or not user_cred.get('password') or not user_cred.get('email') or not user_cred.get('role'):
             res = {
                 'message': 'Username, Password and Email are required for registering user'
             }
@@ -61,12 +61,13 @@ class RegisterUser(Resource):
         username = user_cred['username']
         password = user_cred['password']
         email = user_cred['email']
-        role = user_datastore.find_role('user')
+        role = user_cred['role']
+        role_data = user_datastore.find_role(role)
         user_datastore.create_user(
             username = username,
             password = password,
             email = email,
-            roles=[role]
+            roles=[role_data]
         )
         db.session.commit()
         return make_response(jsonify({'message': 'User registered successfuly'}), 200)

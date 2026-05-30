@@ -1,30 +1,16 @@
 <script setup>
-import {ref} from 'vue'
-const name = ref('Rohit Kumar')
-const url = '@/assets/logo.svg'
-const isAuth = ref(true)
-function changeName() {
-  name.value = "Name changed"
-}
+import { RouterView } from 'vue-router'
+import Navbar from './components/Navbar.vue'
 </script>
 
 <template>
-<div>
-  <h1> Welcome to my Vue App! </h1>
-  <p> This is a simple Vue.js application </p>
-  <p> Hello {{name}} </p>
-  <img :src="url" alt="Vue Logo" width="100" height="100" />
-</div>
-<div v-if="isAuth">
-  <p> You have been verified {{name}} </p>
-  <input type="button" value="Change" v-on:click="changeName" />
-</div>
-<div v-else>
-  <p> You are not authorised to view this page </p>
-</div>
+  <div class="container">
 
+    <Navbar
+      v-if="!['/login', '/register'].includes($route.path)"
+    />
+
+    <RouterView />
+
+  </div>
 </template>
-
-<style scoped>
-
-</style>
