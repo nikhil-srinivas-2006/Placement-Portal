@@ -1,11 +1,9 @@
-<script setup>
-import { RouterLink } from 'vue-router'
-</script>
+
 
 <template>
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
         <div class="container-fluid">
-            <RouterLink class="navbar-brand" to="/">Placement Portal</RouterLink>
+            <RouterLink class="navbar-brand" >Placement Portal</RouterLink>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -15,30 +13,16 @@ import { RouterLink } from 'vue-router'
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
                     <li class="nav-item">
-                        <RouterLink class="nav-link active" aria-current="page" to="/">Home</RouterLink>
+                        <a class="nav-link" href="@" @click.prevent="goHome">Home</a>
                     </li>
 
                     <li class="nav-item">
-                        <RouterLink class="nav-link" to="/login">Login</RouterLink>
+                        <RouterLink class="nav-link" to="">Profile</RouterLink>
                     </li>
-
                     <li class="nav-item">
-                        <RouterLink class="nav-link" to="/profile">Profile</RouterLink>
+                        <a class="nav-link" href="#" @click.prevent="logout">Logout</a>
                     </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            More
-                        </a>
-
-                        <ul class="dropdown-menu">
-                            <li><RouterLink class="dropdown-item" to="/applications">Applications</RouterLink></li>
-                            <li><RouterLink class="dropdown-item" to="/settings">Settings</RouterLink></li>
-                        </ul>
-                    </li>
-
                 </ul>
-
                 <form class="d-flex" role="search">
                     <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
                     <button class="btn btn-outline-success" type="submit">Search</button>
@@ -48,6 +32,41 @@ import { RouterLink } from 'vue-router'
     </nav>
 </template>
 
-<style scoped>
+<script setup>
+import { RouterLink} from 'vue-router'
+import { useRouter } from 'vue-router'
 
-</style>
+const router = useRouter()
+
+const logout = async() => {
+    const token = localStorage.getItem('token')
+    const response = await fetch('http://127.0.0.1:5000/api/logout', {
+        method: "POST",
+        headers: {
+            'Authentication-Token': token
+        }
+    })
+    if(response.ok){
+        localStorage.removeItem('token')
+        localStorage.removeItem('username')
+        localStorage.removeItem('role')
+        router.push('/login')
+    }
+}
+
+const goHome = async() => {
+    const role = localStorage.getItem('role')
+    if(role === 'admin') {
+        router.push('/admin-dashboard')
+    }
+    else if(role === 'company') {
+        router.push('/company-dashboard')
+    }
+    else if(role === 'student') {
+        router.push('/student-dashboard')
+    }
+    else {
+        router.push('/')
+    }
+}
+</script>

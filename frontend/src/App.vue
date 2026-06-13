@@ -6,9 +6,7 @@ import Navbar from './components/Navbar.vue'
 <template>
   <div class="container">
 
-    <Navbar
-      v-if="!['/login', '/register'].includes($route.path)"
-    />
+    <Navbar v-if="!['/login', '/register'].includes($route.path)"/>
 
     <RouterView />
 

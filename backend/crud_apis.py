@@ -15,7 +15,19 @@ class Student_info(Resource):
     }
 
     def get(self):
-
+        
+        if(current_user.has_role('admin')):
+            students = StudentInfo.query.all()
+            res = [{
+                'id': student.id,
+                'name': f'{student.first_name} {student.last_name}',
+                'college': student.college,
+                'department': student.department,
+                'age': student.age
+            }for student in students]
+            
+            return make_response(jsonify(res),200)
+        
         student = StudentInfo.query.filter_by(user_id=current_user.id).first()
         if not student:
             return make_response(jsonify({'message': 'Student does not exist'}), 404)
@@ -87,7 +99,18 @@ class Company_info(Resource):
     }
 
     def get(self):
-
+        if(current_user.has_role('admin')):
+            companies = CompanyInfo.query.all()
+            res = [{
+                'id': company.id,
+                'name': f'{company.company_name}',
+                'industry': company.industry,
+                'location': company.location,
+                'approved': company.approved
+            }for company in companies]
+            
+            return make_response(jsonify(res), 200)
+        
         company = CompanyInfo.query.filter_by(user_id=current_user.id).first()
         if not company:
             return make_response(jsonify({'message': 'Company does not exist'}), 404)
@@ -152,13 +175,18 @@ class Drive_info(Resource):
     }
     
     def get(self):
-        drives = Drives.query.all()
+        if(current_user.has_role('company')):
+            company_profile = CompanyInfo.query.filter_by(user_id=current_user.id).first()
+            drives = Drives.query.filter_by(company_id=company_profile.id).all()
+        else:
+            drives = Drives.query.all()
         if not drives:
             return make_response(jsonify({'message': 'No drives currently posted'}), 404)
         
         res = []
         for drive in drives:
             new_drive = {
+                'id': drive.id,
                 'company_name': drive.company.company_name,
                 'job_title': drive.job_title,
                 'description': drive.description,

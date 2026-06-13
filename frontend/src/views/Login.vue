@@ -36,6 +36,9 @@
 
 <script setup>
 import {ref} from 'vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter()
 const username = ref('');
 const password = ref('');
 
@@ -69,6 +72,18 @@ async function login() {
         console.log(data);
         alert("Login successful");
         localStorage.setItem('token', data.auth_token);
+        localStorage.setItem('role', data.user.roles[0]);
+        localStorage.setItem('username', data.user.username);
+        const role = data.user.roles[0];
+        if(role === 'admin') {
+          router.push('/admin-dashboard')
+        }
+        else if(role === 'company') {
+          router.push('/company-dashboard')
+        }
+        else if(role === 'student') {
+          router.push('/student-dashboard')
+        }
         return;
     }
 }

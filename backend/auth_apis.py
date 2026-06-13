@@ -31,7 +31,7 @@ class LoginUser(Resource):
             'auth_token': auth_token,
             'user': {
                 'username': user.username,
-                'email': user.email,
+                'id': user.id,
                 'roles': [role.name for role in user.roles]
             }
         }
