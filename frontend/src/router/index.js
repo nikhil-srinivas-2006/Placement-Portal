@@ -27,6 +27,16 @@ const router = createRouter({
       path: '/company-dashboard',
       name: 'company_dashboard',
       component: () => import('../views/CompanyDashboard.vue')
+    },
+    {
+      path: '/company-profile-edit',
+      name: 'company_profile_edit',
+      component: () => import('../views/CompanyProfile.vue')
+    },
+    {
+      path: '/create-drive',
+      name: 'create_drive',
+      component: () => import('../views/CreateDrive.vue')
     }
   ],
 })

@@ -17,7 +17,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <RouterLink class="nav-link" to="">Profile</RouterLink>
+                        <a class="nav-link" href="" @click.prevent="profile">Profile</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#" @click.prevent="logout">Logout</a>
@@ -67,6 +67,16 @@ const goHome = async() => {
     }
     else {
         router.push('/')
+    }
+}
+
+const profile = async() => {
+    const role = localStorage.getItem('role')
+    if(role === 'company') {
+        router.push('/company-profile-edit')
+    }
+    else if(role === 'student'){
+        router.push('/student-profile-edit')
     }
 }
 </script>

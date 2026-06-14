@@ -106,6 +106,7 @@ class Company_info(Resource):
                 'name': f'{company.company_name}',
                 'industry': company.industry,
                 'location': company.location,
+                'about': company.about,
                 'approved': company.approved
             }for company in companies]
             
@@ -116,10 +117,10 @@ class Company_info(Resource):
             return make_response(jsonify({'message': 'Company does not exist'}), 404)
             
         res = {
-            'Name': f'{company.company_name}',
-            'Industry': company.industry,
-            'Location': company.location,
-            'About': company.about
+            'name': f'{company.company_name}',
+            'industry': company.industry,
+            'location': company.location,
+            'about': company.about
         }
         return make_response(jsonify(res), 200)
     
@@ -200,15 +201,10 @@ class Drive_info(Resource):
     
     def post(self):
         new_drive = request.get_json()
-        
-        # 1. Find the actual company profile for this logged-in user
         company_profile = CompanyInfo.query.filter_by(user_id=current_user.id).first()
         
-        # 2. Prevent crash if they haven't set up their profile yet
         if not company_profile:
             return make_response(jsonify({'message': 'Please complete your company profile first'}), 400)
-
-        # 3. Use company_profile.id, NOT current_user.id
         drive = Drives(
             company_id = company_profile.id, 
             job_title = new_drive.get('job_title'),

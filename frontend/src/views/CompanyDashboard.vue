@@ -1,11 +1,14 @@
 <template>
     <div class="container mt-4">
 
-        <h1 class="mb-4">Welcome {{ user }}</h1>
+        <div class="d-flex justify-content-between align-items-center ">
 
-        <!-- Statistics -->
+            <h1 class="mb-4">Company Dashboard</h1>
+            <a href="" class="btn btn-primary btn-lg" @click.prevent="create">+ Create Drive</a>
+
+        </div>
+
         <div class="row mb-4">
-
             <div class="col-md-6">
                 <div class="card text-bg-primary shadow-sm">
                     <div class="card-body">
@@ -19,7 +22,7 @@
                 <div class="card text-bg-success shadow-sm">
                     <div class="card-body">
                         <h5 class="card-title">Applications</h5>
-                        <h2>{{  }}</h2>
+                        <h2>10</h2>
                     </div>
                 </div>
             </div>
@@ -95,6 +98,8 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+const router = useRouter()
 
 const user = localStorage.getItem('username')
 const role = localStorage.getItem('role')
@@ -117,5 +122,9 @@ onMounted(async () => {
     }
     
 })
+
+const create = async() => {
+    router.push('/create-drive')
+}
 
 </script>

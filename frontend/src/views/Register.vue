@@ -82,7 +82,36 @@ const register = async () => {
     else {
         const data = await response.json();
         alert('Registration successful');
-        router.push('/login')
+    }
+
+  const login = await fetch('http://127.0.0.1:5000/api/login', {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(user)
+    });
+    console.log(login);
+
+    if(!login.ok) {
+        const data = await login.json();
+        console.error(data);
+        alert(`Login failed: ${data.message}`);
+        return;
+    }
+    else {
+        const data = await login.json();
+        localStorage.setItem('token', data.auth_token);
+        localStorage.setItem('role', data.user.roles[0]);
+        localStorage.setItem('username', data.user.username);
+        const role = data.user.roles[0];
+        if(role === 'company') {
+          router.push('/company-profile-edit')
+        }
+        else if(role === 'student') {
+          router.push('/student-profile-edit')
+        }
+        return;
     }
 }
 </script>
