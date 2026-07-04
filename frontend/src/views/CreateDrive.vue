@@ -1,18 +1,12 @@
 <template>
     <div class="container py-5">
-
         <div class="row justify-content-center">
-
             <div class="col-lg-8">
-
                 <div class="card border-0">
-
                     <div class="">
                         <h3 class="mb-0">Create Placement Drive</h3>
                     </div>
-
                     <div class="card-body p-4">
-
                         <form @submit.prevent="createdrive">
                             <div class="mb-3">
                                 <label class="form-label fw-semibold">
@@ -113,6 +107,10 @@ const drive = ref({
 })
 
 const createdrive = async() => {
+    if(drive.value.job_title === '' || drive.value.location === '' || drive.value.eligibility === '') {
+        alert("All fields must be filled!")
+        return
+    }
     const response = await fetch('http://127.0.0.1:5000/api/drive_info', {
         method: "POST",
         headers: {

@@ -39,8 +39,8 @@
 
                     <thead>
                         <tr>
-                            <th>ID</th>
                             <th>Job Title</th>
+                            <th>Location</th>
                             <th>Applications</th>
                             <th>Actions</th>
                         </tr>
@@ -48,8 +48,8 @@
 
                     <tbody>
                         <tr v-for="drive in ongoing":key="drive.id">
-                            <td>{{ drive.id }}</td>
                             <td>{{ drive.job_title }}</td>
+                            <td>{{ drive.location }}</td>
                             <td>{{ 10 }}</td>
                             <td>
                                 <button type="button" class="btn btn-outline-info">View</button>
@@ -101,8 +101,6 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 const router = useRouter()
 
-const user = localStorage.getItem('username')
-const role = localStorage.getItem('role')
 const drives = ref([])
 const ongoing = ref([])
 const completed = ref([])
@@ -119,6 +117,7 @@ onMounted(async () => {
         drives.value = await response.json()
         ongoing.value = drives.value.filter(drive => drive.active)
         completed.value = drives.value.filter(drive => !drive.active)
+        console.log(drives)
     }
     
 })

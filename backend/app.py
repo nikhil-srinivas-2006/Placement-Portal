@@ -65,7 +65,7 @@ from crud_apis import Student_info, Company_info, Drive_info, Application_info
 
 api.add_resource(Student_info, '/api/student_info')
 api.add_resource(Company_info, '/api/company_info')
-api.add_resource(Drive_info, '/api/drive_info')
+api.add_resource(Drive_info, '/api/drive_info', '/api/drive_info/<int:drive_id>')
 api.add_resource(Application_info, '/api/application_info')
 
 if __name__ == '__main__':

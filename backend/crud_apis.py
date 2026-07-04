@@ -30,7 +30,7 @@ class Student_info(Resource):
         
         student = StudentInfo.query.filter_by(user_id=current_user.id).first()
         if not student:
-            return make_response(jsonify({'message': 'Student does not exist'}), 404)
+            return make_response(jsonify({'message': 'Student Profile not set'}), 404)
             
         res = {
             'name': f'{student.first_name} {student.last_name}',
@@ -175,28 +175,56 @@ class Drive_info(Resource):
         'put': [auth_token_required, roles_accepted('company')]
     }
     
-    def get(self):
-        if(current_user.has_role('company')):
-            company_profile = CompanyInfo.query.filter_by(user_id=current_user.id).first()
-            drives = Drives.query.filter_by(company_id=company_profile.id).all()
+    def get(self, drive_id=None):
+        if drive_id is not None:
+            if current_user.has_role('admin'):
+                drives = Drives.query.get(drive_id)
+                return make_response(jsonify({
+                    'id': drives.id,
+                    'company_name': drives.company.company_name,
+                    'about': drives.company.about,
+                    'industry': drives.company.industry,
+                    'job_title': drives.job_title,
+                    'location': drives.location,
+                    'eligibility': drives.eligibility,
+                    'salary': drives.salary,
+                    'description': drives.description,
+                    'active': drives.active
+                }), 200)
+            elif current_user.has_role('student'):
+                drives = Drives.query.get(drive_id)
+                return make_response(jsonify({
+                    'id': drives.id,
+                    'company_name': drives.company.company_name,
+                    'about': drives.company.about,
+                    'industry': drives.company.industry,
+                    'job_title': drives.job_title,
+                    'location': drives.location,
+                    'eligibility': drives.eligibility,
+                    'salary': drives.salary,
+                    'description': drives.description,
+                    'active': drives.active
+                }), 200)
+            else:
+                drives = Drives.query.filter_by(company_id=current_user.id).all()
         else:
-            drives = Drives.query.all()
-        if not drives:
-            return make_response(jsonify({'message': 'No drives currently posted'}), 404)
-        
-        res = []
-        for drive in drives:
-            new_drive = {
-                'id': drive.id,
-                'company_name': drive.company.company_name,
-                'job_title': drive.job_title,
-                'description': drive.description,
-                'location': drive.location,
-                'eligibility': drive.eligibility,
-                'salary': drive.salary,
-                'active': drive.active
-            }
-            res.append(new_drive)
+            if current_user.has_role('admin'):
+                drives = Drives.query.all()
+            elif current_user.has_role('student'):
+                drives = Drives.query.all()
+            else:
+                company = CompanyInfo.query.filter_by(user_id=current_user.id).first()
+                drives = Drives.query.filter_by(company_id=company.id).all()
+        res = [{
+            'id': drive.id,
+            'company_name': drive.company.company_name,
+            'job_title': drive.job_title,
+            'location': drive.location,
+            'eligibility': drive.eligibility,
+            'salary': drive.salary,
+            'description': drive.description,
+            'active': drive.active
+        } for drive in drives]
         return make_response(jsonify(res), 200)
     
     def post(self):
@@ -223,32 +251,29 @@ class Drive_info(Resource):
 class Application_info(Resource):
     method_decorators = {
         'get': [auth_token_required],
-        'post': [auth_token_required, roles_accepted('student')]
+        'post': [auth_token_required, roles_accepted('student')],
+        'delete': [auth_token_required, roles_accepted('student')]
     }
     
     def get(self):
-        student = request.get_json()
-        if not student.get('student_id'):
-            if not student.get('drive_id'):
-                data = Application.query.all()
-            else:
-                data = Application.query.filter_by(drive_id=student['drive_id']).all()
+        if(current_user.has_role('student')):
+            student = StudentInfo.query.filter_by(user_id=current_user.id).first()
+            if student:
+                data = Application.query.filter_by(student_id=student.id).all()
+                
         else:
-            data = Application.query.filter_by(student_id=student['student_id']).all()
+            data = Application.query.all()
         if not data:
             return make_response(jsonify({'message': 'No applications found'}), 404)
         
-        res = []
-        for application in data:
-            new_application = {
-                'Student name': f'{application.student.first_name} {application.student.last_name}',
-                'Age': application.student.age,
-                'College': application.student.college,
-                'Department': application.student.department,
-                'About': application.student.about,
-                'Job Title': application.job.job_title
-            }
-            res.append(new_application)
+        res = [{
+            'id': application.id,
+            'student_name': f'{application.student.first_name} {application.student.last_name}',
+            'job_title': application.job.job_title,
+            'company_name': application.job.company.company_name,
+            'location': application.job.location,
+            'status': application.status
+        }for application in data]
         return make_response(jsonify(res), 200)
     
     def post(self):
@@ -256,19 +281,16 @@ class Application_info(Resource):
         if not drive.get('drive_id'):
             return make_response(jsonify({'message': 'Drive id not passed'}), 400)
             
-        # 1. Find the actual student profile for this user
         student_profile = StudentInfo.query.filter_by(user_id=current_user.id).first()
         
         if not student_profile:
             return make_response(jsonify({'message': 'Please complete your student profile first'}), 400)
         
-        # 2. Check using student_profile.id
         data = Application.query.filter_by(student_id=student_profile.id, drive_id=drive['drive_id']).first()
         
         if data:
             return make_response(jsonify({'message': 'Already applied for the drive'}), 400)
         
-        # 3. Insert using student_profile.id
         application = Application(
             student_id = student_profile.id, 
             drive_id = drive['drive_id']
@@ -276,4 +298,23 @@ class Application_info(Resource):
         db.session.add(application)
         db.session.commit()
         return make_response(jsonify({'message': 'Applied to drive successfully'}), 200)
+    
+    def delete(self):
+        data = request.get_json()
+        if not data.get('application_id'):
+            return make_response(jsonify({'message': 'Application Id not passed'}), 400)
+        
+        application = Application.query.filter_by(id=data['application_id']).first()
+        if not application:
+            return make_response(jsonify({'message': 'Application does not exist'}), 404)
+        
+        student = StudentInfo.query.filter_by(user_id=current_user.id).first()
+
+        if application.student_id != student.id:
+            return make_response(jsonify({'message': 'Unauthorized'}),403)
+        
+        db.session.delete(application)
+        db.session.commit()
+
+        return make_response(jsonify({'message': 'Application withdrawn successfully'}), 200)
         
