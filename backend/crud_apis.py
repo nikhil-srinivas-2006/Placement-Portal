@@ -23,7 +23,10 @@ class Student_info(Resource):
                 'name': f'{student.first_name} {student.last_name}',
                 'college': student.college,
                 'department': student.department,
-                'age': student.age
+                'age': student.age,
+                'cgpa': student.cgpa,
+                'skills': student.skills,
+                'about': student.about
             }for student in students]
             
             return make_response(jsonify(res),200)
@@ -33,10 +36,13 @@ class Student_info(Resource):
             return make_response(jsonify({'message': 'Student Profile not set'}), 404)
             
         res = {
-            'name': f'{student.first_name} {student.last_name}',
+            'first_name': student.first_name,
+            'last_name': student.last_name,
             'age': student.age,
             'college': student.college,
             'department': student.department,
+            'cgpa': student.cgpa,
+            'skills': student.skills,
             'about': student.about
         }
         return make_response(jsonify(res), 200)
@@ -53,21 +59,20 @@ class Student_info(Resource):
         if exists:
             return make_response(jsonify({'message': 'Student details already exist'}), 400)
         
-        if user.roles[0].name == 'student':
-            info = StudentInfo(
-                first_name = student['first_name'],
-                user_id = current_user.id,
-                last_name = student.get('last_name'),
-                age = student['age'],
-                college = student['college'],
-                department = student['department'],
-                about = student.get('about')
-            )
-            db.session.add(info)
-            db.session.commit()
-            return make_response(jsonify({'message': 'Info updated successfully'}), 200)
-        else:
-            return make_response(jsonify({'message': 'User is not a student'}), 403)
+        info = StudentInfo(
+            first_name = student['first_name'],
+            user_id = current_user.id,
+            last_name = student.get('last_name'),
+            age = student['age'],
+            college = student['college'],
+            department = student['department'],
+            cgpa = student['cgpa'],
+            skills = student.get('skills'),
+            about = student.get('about')
+        )
+        db.session.add(info)
+        db.session.commit()
+        return make_response(jsonify({'message': 'Info updated successfully'}), 200)
     
     def put(self):
 
@@ -83,6 +88,8 @@ class Student_info(Resource):
         student.college = data.get('college', student.college)
         student.department = data.get('department', student.department)
         student.about = data.get('about', student.about)
+        student.cgpa = data.get('cgpa', student.cgpa)
+        student.skills = data.get('skills', student.skills)
         
         db.session.commit()
         return make_response(jsonify({'message': 'Profile updated successfully'}), 200)
@@ -177,21 +184,7 @@ class Drive_info(Resource):
     
     def get(self, drive_id=None):
         if drive_id is not None:
-            if current_user.has_role('admin'):
-                drives = Drives.query.get(drive_id)
-                return make_response(jsonify({
-                    'id': drives.id,
-                    'company_name': drives.company.company_name,
-                    'about': drives.company.about,
-                    'industry': drives.company.industry,
-                    'job_title': drives.job_title,
-                    'location': drives.location,
-                    'eligibility': drives.eligibility,
-                    'salary': drives.salary,
-                    'description': drives.description,
-                    'active': drives.active
-                }), 200)
-            elif current_user.has_role('student'):
+            if current_user.has_role('admin') or current_user.has_role('student'):
                 drives = Drives.query.get(drive_id)
                 return make_response(jsonify({
                     'id': drives.id,
@@ -208,9 +201,7 @@ class Drive_info(Resource):
             else:
                 drives = Drives.query.filter_by(company_id=current_user.id).all()
         else:
-            if current_user.has_role('admin'):
-                drives = Drives.query.all()
-            elif current_user.has_role('student'):
+            if current_user.has_role('admin') or current_user.has_role('student'):
                 drives = Drives.query.all()
             else:
                 company = CompanyInfo.query.filter_by(user_id=current_user.id).first()
@@ -239,6 +230,7 @@ class Drive_info(Resource):
             description = new_drive.get('description'),
             location = new_drive.get('location'),
             eligibility = new_drive.get('eligibility'),
+            deadline = new_drive.get('deadline'),
             salary = new_drive.get('salary')
         )
         db.session.add(drive)
@@ -255,23 +247,22 @@ class Application_info(Resource):
         'delete': [auth_token_required, roles_accepted('student')]
     }
     
-    def get(self):
+    def get(self, id=None):
         if(current_user.has_role('student')):
             student = StudentInfo.query.filter_by(user_id=current_user.id).first()
             if student:
                 data = Application.query.filter_by(student_id=student.id).all()
                 
         else:
-            data = Application.query.all()
+            data = Application.query.filter_by(drive_id=id).all()
         if not data:
             return make_response(jsonify({'message': 'No applications found'}), 404)
         
         res = [{
             'id': application.id,
             'student_name': f'{application.student.first_name} {application.student.last_name}',
-            'job_title': application.job.job_title,
-            'company_name': application.job.company.company_name,
-            'location': application.job.location,
+            'college': application.student.college,
+            'cgpa': application.student.cgpa,
             'status': application.status
         }for application in data]
         return make_response(jsonify(res), 200)

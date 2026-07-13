@@ -69,6 +69,18 @@
                                     required
                                 >
                             </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">
+                                    Deadline
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control form-control-lg"
+                                    v-model="drive.deadline"
+                                    required
+                                >
+                            </div>
 
                             <div class="d-grid">
                                 <button
@@ -103,7 +115,8 @@ const drive = ref({
     description: '',
     location: '',
     eligibility: '',
-    salary: ''
+    salary: '',
+    deadline: ''
 })
 
 const createdrive = async() => {

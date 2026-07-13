@@ -17,8 +17,6 @@ class User(db.Model, UserMixin):
     
     roles = db.relationship('Role', secondary='user_role', backref=db.backref('users', lazy='dynamic'), cascade='all, delete')
     
-    def __repr__(self):
-        return f'<User {self.username}>'
 
 class Role(db.Model, RoleMixin):
     __tablename__ = 'role'
@@ -26,8 +24,6 @@ class Role(db.Model, RoleMixin):
     name = db.Column(db.String(150), unique=True, nullable=False)
     description = db.Column(db.String(200), nullable=False)
     
-    def __repr__(self):
-        return f'<Role {self.name}>'
     
 class UserRole(db.Model):
     __tablename__ = 'user_role'
@@ -35,8 +31,6 @@ class UserRole(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     role_id = db.Column(db.Integer, db.ForeignKey('role.id'), nullable=False)
     
-    def __repr__(self):
-        return f'<UserRole user_id={self.user_id} role_id = {self.role_id}>'
     
 class StudentInfo(db.Model):
     __tablename__ = 'student_info'
@@ -47,10 +41,10 @@ class StudentInfo(db.Model):
     age = db.Column(db.Integer, nullable=False)
     college = db.Column(db.String(150), nullable=False)
     department = db.Column(db.String(150), nullable=False)
+    skills = db.Column(db.String(300), nullable=True)
+    cgpa = db.Column(db.String(20), nullable=False)
     about = db.Column(db.Text, nullable=True)
     
-    def __repr__(self):
-        return f'<StudentInfo {self.first_name} {self.last_name}>'
     
     user = db.relationship('User', backref='student_info')
     
@@ -64,8 +58,6 @@ class CompanyInfo(db.Model):
     about = db.Column(db.Text, nullable=True)
     approved = db.Column(db.Boolean(), default=False)
     
-    def __repr__(self):
-        return f'<CompanyInfo {self.company_name}>'
     
     user = db.relationship('User', backref='company_info')
     
@@ -77,12 +69,11 @@ class Drives(db.Model):
     description = db.Column(db.Text, nullable=False)
     location = db.Column(db.String(150), nullable=False)
     eligibility = db.Column(db.Text, nullable=False)
-    salary = db.Column(db.String(150), nullable=True)
+    salary = db.Column(db.String(150), nullable=False)
+    deadline = db.Column(db.String(150), nullable=False)
     active = db.Column(db.Boolean(), default=True)
     created_at = db.Column(db.DateTime,default=datetime.utcnow)
     
-    def __repr__(self):
-        return f'<JobPosting {self.job_title} at company_id {self.company_id}>'
     
     company = db.relationship('CompanyInfo', backref='drives')
     
@@ -93,8 +84,6 @@ class Application(db.Model):
     drive_id = db.Column(db.Integer, db.ForeignKey('drives.id'), nullable=False)
     status = db.Column(db.String(50), default='Pending')
     
-    def __repr__(self):
-        return f'<Application student_id={self.student_id} job_id={self.job_id} status={self.status}>'
     
     student = db.relationship('StudentInfo', backref='applications')
     job = db.relationship('Drives', backref='applications')

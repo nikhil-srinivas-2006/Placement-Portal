@@ -122,6 +122,7 @@ onMounted(async () => {
     })
     const stud_data = await stud_response.json()
     students.value = stud_data 
+    console.log(students)
 
     const comp_response = await fetch('http://127.0.0.1:5000/api/company_info', {
         method: "GET",

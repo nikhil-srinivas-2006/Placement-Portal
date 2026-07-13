@@ -19,7 +19,7 @@
                                 About Company
                             </h5>
 
-                            <div class="card bg-light border-0">
+                            <div class="card bg-white border-0">
                                 <div class="card-body">
                                     {{ drive.about }}
                                 </div>
@@ -61,7 +61,7 @@
                                 Eligibility Criteria
                             </h5>
 
-                            <div class="card bg-light border-0">
+                            <div class="card bg-white border-0">
                                 <div class="card-body">
                                     {{ drive.eligibility }}
                                 </div>
@@ -76,7 +76,7 @@
                                 Job Description
                             </h5>
 
-                            <div class="card bg-light border-0">
+                            <div class="card bg-white border-0">
                                 <div class="card-body">
                                     {{ drive.description }}
                                 </div>
@@ -160,7 +160,7 @@ const applyToDrive = async() => {
     console.log(status)
     if(status.ok) {
         alert(status.message)
-        goBack()
+        
     }
     else {
         alert(status.message)

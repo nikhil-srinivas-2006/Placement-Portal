@@ -52,7 +52,7 @@
                             <td>{{ drive.location }}</td>
                             <td>{{ 10 }}</td>
                             <td>
-                                <button type="button" class="btn btn-outline-info">View</button>
+                                <RouterLink :to="`/drive/${drive.id}/applications`" class="btn btn-outline-info">View</RouterLink>
                             </td>
                         </tr>
                     </tbody>
@@ -126,4 +126,7 @@ const create = async() => {
     router.push('/create-drive')
 }
 
+const viewapplication = async() => {
+    router.push('/application-view')
+}
 </script>

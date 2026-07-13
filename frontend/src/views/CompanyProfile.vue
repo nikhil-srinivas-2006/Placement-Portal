@@ -125,13 +125,11 @@ onMounted(async() => {
     if(response.ok) {
         is_true = 1
         const data = await response.json()
-        console.log(data)
         company.value.name = data.name
         company.value.location = data.location
         company.value.industry = data.industry
         company.value.about = data.about
         company.value.approved = data.approved
-        console.log(company)
     }
     else {
         company.value.name = ''
@@ -143,7 +141,7 @@ onMounted(async() => {
 })
 
 const updateProfile = async() => {
-    if(company.name == '' || company.location == '' || company.industry == '') {
+    if(company.value.name == '' || company.value.location == '' || company.value.industry == '') {
         alert("All fields must be filled!")
         return
     }
