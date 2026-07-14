@@ -16,17 +16,19 @@
                         <a class="nav-link" href="home" @click.prevent="goHome">Home</a>
                     </li>
 
-                    <li class="nav-item">
+                    <li class="nav-item" v-if="role === 'student' || role === 'company'">
                         <a class="nav-link" href="profile" @click.prevent="profile">Profile</a>
+                    </li>
+                    <li class="nav-item" v-if="role === 'admin'">
+                        <RouterLink :to="`/admin/drives`" class="nav-link" href="drives">Drives</RouterLink>
+                    </li>
+                    <li class="nav-item" v-if="role === 'admin'">
+                        <RouterLink :to="`/admin/statistics`" class="nav-link" href="stats">Statistics</RouterLink>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="logout" @click.prevent="logout">Logout</a>
                     </li>
                 </ul>
-                <form class="d-flex" role="search">
-                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
-                    <button class="btn btn-outline-success" type="submit">Search</button>
-                </form>
             </div>
         </div>
     </nav>
@@ -37,6 +39,7 @@ import { RouterLink} from 'vue-router'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
+const role = localStorage.getItem('role')
 
 const logout = async() => {
     const token = localStorage.getItem('token')

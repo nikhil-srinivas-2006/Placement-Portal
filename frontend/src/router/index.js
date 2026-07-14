@@ -57,6 +57,21 @@ const router = createRouter({
       path: '/drive/:id/applications',
       name: 'drive_applications',
       component: () => import('../views/ApplicationView.vue')
+    },
+    {
+      path: '/student/profile/:id',
+      name: 'student_profile_view',
+      component: () => import('../views/StudentView.vue')
+    },
+    {
+      path: '/admin/drives',
+      name: 'admin_drives_view',
+      component: () => import('../views/AdminDrive.vue')
+    },
+    {
+      path: '/admin/statistics',
+      name: 'admin_stats_view',
+      component: () => import('../views/Stats.vue')
     }
   ],
 })

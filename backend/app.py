@@ -61,12 +61,13 @@ api.add_resource(LoginUser, '/api/login')
 api.add_resource(LogoutUser, '/api/logout')
 api.add_resource(RegisterUser, '/api/register')
 
-from crud_apis import Student_info, Company_info, Drive_info, Application_info
+from crud_apis import Student_info, Company_info, Drive_info, Application_info, Statistics
 
-api.add_resource(Student_info, '/api/student_info')
-api.add_resource(Company_info, '/api/company_info')
-api.add_resource(Drive_info, '/api/drive_info', '/api/drive_info/<int:drive_id>')
-api.add_resource(Application_info, '/api/application_info', '/api/application_info/<int:id>')
+api.add_resource(Student_info, '/api/student/info', '/api/student/info/<int:id>')
+api.add_resource(Company_info, '/api/company/info')
+api.add_resource(Drive_info, '/api/drive/info', '/api/drive/info/<int:drive_id>')
+api.add_resource(Application_info, '/api/application/info', '/api/application/info/<int:drive_id>', '/api/application/<int:application_id>')
+api.add_resource(Statistics, '/api/statistics')
 
 if __name__ == '__main__':
     init_db(app)

@@ -83,7 +83,7 @@ const student = ref({
 var is_true = 0
 
 onMounted(async() => {
-    const response = await fetch('http://127.0.0.1:5000/api/student_info', {
+    const response = await fetch('http://127.0.0.1:5000/api/student/info', {
         method: "GET",
         headers: {
             'Authentication-Token': token,
@@ -129,7 +129,7 @@ const updateProfile = async() => {
         about: student.value.about  
     }
     if(is_true) {
-        const response = await fetch('http://127.0.0.1:5000/api/student_info', {
+        const response = await fetch('http://127.0.0.1:5000/api/student/info', {
             method: "PUT",
             headers: {
                 'Authentication-Token': token,
@@ -141,7 +141,7 @@ const updateProfile = async() => {
         router.push('/student-dashboard')
     }
     else {
-        const response = await fetch('http://127.0.0.1:5000/api/student_info', {
+        const response = await fetch('http://127.0.0.1:5000/api/student/info', {
             method: "POST",
             headers: {
                 'Authentication-Token': token,

@@ -1,0 +1,169 @@
+info:
+  title: Placement Portal API
+  version: 1.0.0
+  description: REST API documentation for the Placement Portal application.
+
+servers:
+  - url: http://127.0.0.1:5000
+
+paths:
+
+  /api/login:
+    post:
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Login successful
+
+  /api/register:
+    post:
+      summary: Register a new user
+      responses:
+        '201':
+          description: User registered successfully
+
+  /api/student/info:
+    get:
+      summary: Get student profile
+      security:
+        - tokenAuth: []
+      responses:
+        '200':
+          description: Student information
+
+    post:
+      summary: Create student profile
+      security:
+        - tokenAuth: []
+      responses:
+        '201':
+          description: Profile created
+
+    put:
+      summary: Update student profile
+      security:
+        - tokenAuth: []
+      responses:
+        '200':
+          description: Profile updated
+
+  /api/company/info:
+    get:
+      summary: Get company profile
+      security:
+        - tokenAuth: []
+      responses:
+        '200':
+          description: Company information
+
+    post:
+      summary: Create company profile
+      security:
+        -tokenAuth: []
+      responses:
+        '201':
+          description: Profile created
+
+    put:
+      summary: Update company profile
+      security:
+        -tokenAuth: []
+      responses:
+        '200':
+          description: Profile updated
+
+  /api/drive/info:
+    get:
+      summary: Get placement drives
+      security:
+        -tokenAuth: []
+      responses:
+        '200':
+          description: Drive information
+
+    post:
+      summary: Create a placement drive
+      security:
+        -tokenAuth: []
+      responses:
+        '201':
+          description: Drive created
+
+    put:
+      summary: Update drive status
+      security:
+        -tokenAuth: []
+      responses:
+        '200':
+          description: Status updated
+
+
+  /api/application/info:
+    get:
+      summary: Get applications
+      security:
+        -tokenAuth: []
+      responses:
+        '200':
+          description: Application information
+
+    post:
+      summary: Apply for a drive
+      security:
+        -tokenAuth: []
+      responses:
+        '201':
+          description: Application created
+    
+    delete:
+      summary: Withdraw application
+      security:
+        -tokenAuth: []
+      responses:
+        '201':
+          description: Application deleted
+
+  /api/application_info/{application_id}:
+    get:
+      summary: Get a specific application
+      security:
+        -tokenAuth: []
+      responses:
+        '200':
+          description: Application information
+
+    put:
+      summary: Accept or reject an application
+      security:
+        -tokenAuth: []
+      responses:
+        '201':
+          description: Status updated
+
+
+  /api/statistics:
+    get:
+      summary: Get admin dashboard statistics
+      security:
+        -tokenAuth: []
+      responses:
+        '201':
+          description: Placement statistics
+
+components:
+  securitySchemes:
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authentication-Token

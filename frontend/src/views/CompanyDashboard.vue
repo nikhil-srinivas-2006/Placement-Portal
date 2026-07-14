@@ -12,8 +12,8 @@
             <div class="col-md-6">
                 <div class="card text-bg-primary shadow-sm">
                     <div class="card-body">
-                        <h5 class="card-title">Drives</h5>
-                        <h2>{{ drives.length }}</h2>
+                        <h5 class="card-title">Ongoing Drives</h5>
+                        <h2>{{ ongoing.length }}</h2>
                     </div>
                 </div>
             </div>
@@ -21,8 +21,8 @@
             <div class="col-md-6">
                 <div class="card text-bg-success shadow-sm">
                     <div class="card-body">
-                        <h5 class="card-title">Applications</h5>
-                        <h2>10</h2>
+                        <h5 class="card-title">Completed Drives</h5>
+                        <h2>{{ completed.length }}</h2>
                     </div>
                 </div>
             </div>
@@ -41,7 +41,7 @@
                         <tr>
                             <th>Job Title</th>
                             <th>Location</th>
-                            <th>Applications</th>
+                            <th>Eligibility</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -50,7 +50,7 @@
                         <tr v-for="drive in ongoing":key="drive.id">
                             <td>{{ drive.job_title }}</td>
                             <td>{{ drive.location }}</td>
-                            <td>{{ 10 }}</td>
+                            <td>{{ drive.eligibility }}</td>
                             <td>
                                 <RouterLink :to="`/drive/${drive.id}/applications`" class="btn btn-outline-info">View</RouterLink>
                             </td>
@@ -71,20 +71,19 @@
 
                     <thead>
                         <tr>
-                            <th>ID</th>
-                            <th>Company</th>
-                            <th>Industry</th>
+                            <th>Job Title</th>
                             <th>Location</th>
-                            <th>Status</th>
+                            <th>Eligibility</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td>{{ }}</td>
-                            <td>{{  }}</td>
-                            <td>{{  }}</td>
-                            <td>{{  }}</td>
+                        <tr v-for="drive in completed":key="completed.id">
+                            <td>{{ drive.job_title }}</td>
+                            <td>{{ drive.location }}</td>
+                            <td>{{ drive.eligibility }}</td>
+                            <td><RouterLink :to="`/drive/${drive.id}/applications`" class="btn btn-outline-info">View</RouterLink></td>
                             <td>
                             </td>
                         </tr>
@@ -107,7 +106,7 @@ const completed = ref([])
 const token = localStorage.getItem('token')
 
 onMounted(async () => {
-    const response = await fetch('http://127.0.0.1:5000/api/drive_info', {
+    const response = await fetch('http://127.0.0.1:5000/api/drive/info', {
         method: "GET",
         headers: {
             'Authentication-Token': token,

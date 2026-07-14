@@ -12,7 +12,7 @@
                 <div class="card text-bg-primary shadow-sm">
                     <div class="card-body">
                         <h5 class="card-title">Drives</h5>
-                        <h2>{{ drives.length }}</h2>
+                        <h2>{{ ongoing.length }}</h2>
                     </div>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                     </thead>
 
                     <tbody>
-                        <tr v-for="drive in drives":key="drive.id">
+                        <tr v-for="drive in ongoing":key="ongoing.id">
                             <td>{{ drive.company_name }}</td>
                             <td>{{ drive.job_title }}</td>
                             <td>{{ drive.location }}</td>
@@ -86,8 +86,22 @@
                             <td>{{ application.company_name }}</td>
                             <td>{{ application.job_title }}</td>
                             <td>{{ application.location }}</td>
-                            <td>{{ application.status }}</td>
-                            <td><button type="button" class="btn btn-outline-danger" @click.prevent="withdrawapplication(application.id)" v-if="application.id">Withdraw</button></td>
+                            <td>
+                                <span
+                                    class="badge"
+                                    :class="{
+                                        'text-bg-warning': application.status === 'Pending',
+                                        'text-bg-success': application.status === 'Accepted',
+                                        'text-bg-danger': application.status === 'Rejected'
+                                    }"
+                                >
+                                    {{ application.status }}
+                                </span>
+                            </td>
+                            <td><button type="button" class="btn btn-outline-danger" @click.prevent="withdrawapplication(application.id)" v-if="application.status == 'Pending'">Withdraw</button>
+                                <RouterLink :to="`/drive/${application.drive_id}`" class="btn btn-outline-info" v-if="application.status == 'Accepted' || application.status == 'Rejected'">View</RouterLink>
+                            </td>
+                            
                         </tr>
                     </tbody>
 
@@ -108,7 +122,7 @@ const msg = ref([])
 const token = localStorage.getItem('token')
 
 onMounted(async () => {
-    const response = await fetch('http://127.0.0.1:5000/api/drive_info', {
+    const response = await fetch('http://127.0.0.1:5000/api/drive/info', {
         method: "GET",
         headers: {
             'Authentication-Token': token,
@@ -119,7 +133,7 @@ onMounted(async () => {
         ongoing.value = drives.value.filter(drive => drive.active)
         completed.value = drives.value.filter(drive => !drive.active)
     }
-    const res = await fetch('http://127.0.0.1:5000/api/application_info', {
+    const res = await fetch('http://127.0.0.1:5000/api/application/info', {
         method: "GET",
         headers: {
             'Authentication-Token': token,
@@ -134,7 +148,7 @@ const withdrawapplication = async(application_id) => {
     if(!confirmed){
         return
     }
-    const withdrawn = await fetch('http://127.0.0.1:5000/api/application_info', {
+    const withdrawn = await fetch('http://127.0.0.1:5000/api/application/info', {
         method: "DELETE",
         headers: {
             "Content-Type": "application/json",

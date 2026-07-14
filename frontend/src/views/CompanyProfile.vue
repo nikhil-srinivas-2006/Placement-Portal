@@ -73,7 +73,7 @@
                                         class="badge fs-6"
                                         :class="company.approved ? 'text-bg-success' : 'text-bg-warning'"
                                     >
-                                        {{ company.approved ? 'Approved' : 'Pending Approval' }}
+                                        {{ company.approved == '1' ? 'Approved' : 'Pending Approval' }}
                                     </span>
                                 </div>
                             </div>
@@ -116,7 +116,7 @@ const company = ref({
     approved: false
 })
 onMounted(async() => {
-    const response = await fetch('http://127.0.0.1:5000/api/company_info', {
+    const response = await fetch('http://127.0.0.1:5000/api/company/info', {
         method: "GET",
         headers: {
             'Authentication-Token': token,
@@ -130,6 +130,7 @@ onMounted(async() => {
         company.value.industry = data.industry
         company.value.about = data.about
         company.value.approved = data.approved
+        console.log(company)
     }
     else {
         company.value.name = ''
@@ -152,7 +153,7 @@ const updateProfile = async() => {
         about: company.value.about
     }
     if(is_true) {
-        const response = await fetch('http://127.0.0.1:5000/api/company_info', {
+        const response = await fetch('http://127.0.0.1:5000/api/company/info', {
             method: "PUT",
             headers: {
                 'Authentication-Token': token,
@@ -164,7 +165,7 @@ const updateProfile = async() => {
         router.push('/company-dashboard')
     }
     else {
-        const response = await fetch('http://127.0.0.1:5000/api/company_info', {
+        const response = await fetch('http://127.0.0.1:5000/api/company/info', {
             method: "POST",
             headers: {
                 'Authentication-Token': token,

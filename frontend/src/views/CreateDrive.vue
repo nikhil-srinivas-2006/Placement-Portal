@@ -105,7 +105,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -118,13 +118,32 @@ const drive = ref({
     salary: '',
     deadline: ''
 })
+var approved = 0
+
+onMounted(async () => {
+    const res = async(company_id) => {
+    const approve = await fetch('http://127.0.0.1:5000/api/company/info', {
+        method: "GET",
+        headers: {
+            'Authentication-Token': token,
+        },
+    })
+    if(approve.ok) {
+        const data = await res.json()
+        if(data.approved == 1) {
+            approved = 1
+        }
+    }
+}
+})
 
 const createdrive = async() => {
-    if(drive.value.job_title === '' || drive.value.location === '' || drive.value.eligibility === '') {
+    if(approved == 1) {
+        if(drive.value.job_title === '' || drive.value.location === '' || drive.value.eligibility === '') {
         alert("All fields must be filled!")
         return
     }
-    const response = await fetch('http://127.0.0.1:5000/api/drive_info', {
+    const response = await fetch('http://127.0.0.1:5000/api/drive/info', {
         method: "POST",
         headers: {
             'Authentication-Token': token,
@@ -140,6 +159,9 @@ const createdrive = async() => {
         const msg = response.json()
         alert(msg.message)
     }
+    }
+    else {
+        alert('Profile not verified by admin!')
+    }
 }
 </script>
-```

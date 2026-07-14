@@ -1,24 +1,21 @@
 <template>
     <div class="container py-4">
-
-        <!-- Header -->
         <div class="card shadow-sm mb-4">
-            <div class="card-body">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <h2 class="fw-bold mb-0">{{ drive.job_title }}</h2>
 
-                <h2 class="fw-bold mb-1">Title Here</h2>
-
-
+                <button type="button" class="btn btn-danger" @click.prevent="enddrive" v-if="drive.active && role === 'company'"> End Drive </button>
+                <span v-else class="badge text-bg-danger fs-6" v-if="role === 'company'"> Drive Closed </span>
             </div>
         </div>
 
-        <!-- Statistics -->
         <div class="row mb-4">
 
             <div class="col-md-4">
                 <div class="card text-bg-primary shadow-sm">
                     <div class="card-body text-center">
                         <h6>Total Applications</h6>
-                        <h2> </h2>
+                        <h2>{{ applications.length }} </h2>
                     </div>
                 </div>
             </div>
@@ -27,7 +24,7 @@
                 <div class="card text-bg-success shadow-sm">
                     <div class="card-body text-center">
                         <h6>Accepted</h6>
-                        <h2> </h2>
+                        <h2>{{ acceptedCount }} </h2>
                     </div>
                 </div>
             </div>
@@ -36,14 +33,14 @@
                 <div class="card text-bg-warning shadow-sm">
                     <div class="card-body text-center">
                         <h6>Pending</h6>
-                        <h2> </h2>
+                        <h2>{{ pendingCount }} </h2>
                     </div>
                 </div>
             </div>
 
         </div>
 
-        <!-- Applicants Table -->
+
         <div class="card shadow-sm">
 
             <div class="card-header">
@@ -70,12 +67,7 @@
 
                         <tbody>
 
-                            <tr
-                                v-for="application in applications"
-                                :key="application.id"
-                            >
-
-
+                            <tr v-for="application in applications" :key="application.id" > 
                                 <td>
                                     {{ application.student_name }}
                                 </td>
@@ -103,14 +95,7 @@
 
                                 </td>
 
-                                <td>
-
-                                    <button
-                                        class="btn btn-outline-primary btn-sm me-2"
-                                    >
-                                        View Profile
-                                    </button>
-                                </td>
+                                <td><RouterLink :to="`/student/profile/${application.id}`" class="btn btn-outline-info">View</RouterLink></td>
 
                             </tr>
 
@@ -135,19 +120,20 @@
 
 <script setup>
 import { useRoute, useRouter } from 'vue-router'
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, computed } from 'vue'
 
 const route = useRoute()
 const router = useRouter()
 
 const id = route.params.id
-console.log(id)
+const role = localStorage.getItem('role')
 
 const applications = ref([])
+const drive = ref([])
 const token = localStorage.getItem('token')
 
 onMounted(async () => {
-    const response = await fetch(`http://127.0.0.1:5000/api/application_info/${id}`, {
+    const response = await fetch(`http://127.0.0.1:5000/api/application/info/${id}`, {
         method: "GET",
         headers: {
             'Authentication-Token': token,
@@ -155,14 +141,46 @@ onMounted(async () => {
     })
     if(response.ok) {
         applications.value = await response.json()
-        console.log(applications)
+    }
+
+    const res1 = await fetch(`http://127.0.0.1:5000/api/drive/info/${id}`, {
+        method: "GET",
+        headers: {
+            'Authentication-Token': token,
+        },
+    }) 
+    if(res1.ok) {
+        drive.value = await res1.json()
+        console.log(drive)
     }
 })
 
+const acceptedCount = computed(() =>
+    applications.value.filter(app => app.status === 'Accepted').length
+)
+
+const pendingCount = computed(() =>
+    applications.value.filter(app => app.status === 'Pending').length
+)
+
+const enddrive = async() => {
+    const res = await fetch(`http://127.0.0.1:5000/api/drive/info/${id}`, {
+        method: "PUT",
+        headers: {
+            'Authentication-Token': token,
+        },
+    })
+    if(res.ok) {
+        const msg = await res.json()
+        alert(msg.message)
+        is_active = 0
+    }
+}
+
 const goBack = () => {
-    const role = localStorage.getItem('role')
+    
     if(role === 'admin') {
-        router.push('/admin-dashboard')
+        router.push('/admin/drives')
     }
     else if(role === 'company') {
         router.push('/company-dashboard')

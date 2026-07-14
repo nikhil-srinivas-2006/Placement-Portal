@@ -60,7 +60,7 @@
             </div>
         </div>
 
-        <div class="card shadow-sm">
+        <div class="card shadow-sm mb-4">
             <div class="card-header">
                 <h4 class="mb-0">Registered Companies</h4>
             </div>
@@ -81,7 +81,7 @@
 
                     <tbody>
                         <tr
-                            v-for="company in companies"
+                            v-for="company in approvedCompanies"
                             :key="company.id"
                         >
                             <td>{{ company.id }}</td>
@@ -89,14 +89,60 @@
                             <td>{{ company.industry }}</td>
                             <td>{{ company.location }}</td>
                             <td>
-                                <span
-                                    class="badge"
-                                    :class="company.approved ? 'text-bg-success' : 'text-bg-warning'"
-                                >
-                                    {{ company.approved ? 'Approved' : 'Pending' }}
+                                <span class="badge text-bg-success">
+                                    Approved
                                 </span>
                             </td>
-                            <td><button type="button" class="btn btn-outline-info">View</button></td>
+                            <td>
+                                <button type="button" class="btn btn-outline-danger" @click.prevent="Blacklist(company.id)">
+                                    Blacklist
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h4 class="mb-0">Company Applicants</h4>
+            </div>
+
+            <div class="card-body">
+                <table class="table table-striped table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Company</th>
+                            <th>Industry</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr
+                            v-for="company in pendingCompanies"
+                            :key="company.id"
+                        >
+                            <td>{{ company.id }}</td>
+                            <td>{{ company.name }}</td>
+                            <td>{{ company.industry }}</td>
+                            <td>{{ company.location }}</td>
+                            <td>
+                                <span class="badge text-bg-warning">
+                                    Pending
+                                </span>
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-outline-success" @click.prevent="approveCompany(company.id)">
+                                    Approve
+                                </button>
+                            </td>
                         </tr>
                     </tbody>
 
@@ -107,14 +153,16 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 
 const students = ref([])
 const companies = ref([])
 const token = localStorage.getItem('token')
+const approvedCompanies = computed(() => companies.value.filter(company => company.approved))
+const pendingCompanies = computed(() => companies.value.filter(company => !company.approved))
 
 onMounted(async () => {
-    const stud_response = await fetch('http://127.0.0.1:5000/api/student_info', {
+    const stud_response = await fetch('http://127.0.0.1:5000/api/student/info', {
         method: "GET",
         headers: {
             'Authentication-Token': token,
@@ -122,9 +170,8 @@ onMounted(async () => {
     })
     const stud_data = await stud_response.json()
     students.value = stud_data 
-    console.log(students)
 
-    const comp_response = await fetch('http://127.0.0.1:5000/api/company_info', {
+    const comp_response = await fetch('http://127.0.0.1:5000/api/company/info', {
         method: "GET",
         headers: {
             'Authentication-Token': token,
@@ -133,4 +180,38 @@ onMounted(async () => {
     const comp_data = await comp_response.json()
     companies.value = comp_data
 })
+
+const approveCompany = async(company_id) => {
+    const approve = await fetch('http://127.0.0.1:5000/api/company/info', {
+        method: "PUT",
+        headers: {
+            'Authentication-Token': token,
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            'approved': 1,
+            'company_id': company_id
+        })
+    })
+    if(approve.ok) {
+        location.reload()
+    }
+}
+
+const Blacklist = async(company_id) => {
+    const approve = await fetch('http://127.0.0.1:5000/api/company/info', {
+        method: "PUT",
+        headers: {
+            'Authentication-Token': token,
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            'approved': 0,
+            'company_id': company_id
+        })
+    })
+    if(approve.ok) {
+        location.reload()
+    }
+}
 </script>

@@ -112,7 +112,7 @@ const student = ref([])
 const token = localStorage.getItem('token')
 onMounted(async() => {
     const driveId = route.params.id
-    const drive_response = await fetch(`http://127.0.0.1:5000/api/drive_info/${driveId}`, {
+    const drive_response = await fetch(`http://127.0.0.1:5000/api/drive/info/${driveId}`, {
         method: "GET",
         headers: {
             'Authentication-Token': token,
@@ -141,14 +141,14 @@ const goBack = () => {
 }
 
 const applyToDrive = async() => {
-    const student_response = await fetch('http://127.0.0.1:5000/api/student_info', {
+    const student_response = await fetch('http://127.0.0.1:5000/api/student/info', {
         method: "GET",
         headers: {
             'Authentication-Token': token,
         },
     })
     student.value = await student_response.json()
-    const apply = await fetch('http://127.0.0.1:5000/api/application_info', {
+    const apply = await fetch('http://127.0.0.1:5000/api/application/info', {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
