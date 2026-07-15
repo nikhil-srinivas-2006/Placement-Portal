@@ -44,10 +44,7 @@
                     </thead>
 
                     <tbody>
-                        <tr
-                            v-for="student in students"
-                            :key="student.id"
-                        >
+                        <tr v-for="student in students" :key="student.id" >
                             <td>{{ student.id }}</td>
                             <td>{{ student.name }}</td>
                             <td>{{ student.college }}</td>
@@ -80,10 +77,7 @@
                     </thead>
 
                     <tbody>
-                        <tr
-                            v-for="company in approvedCompanies"
-                            :key="company.id"
-                        >
+                        <tr v-for="company in approvedCompanies" :key="company.id" >
                             <td>{{ company.id }}</td>
                             <td>{{ company.name }}</td>
                             <td>{{ company.industry }}</td>
@@ -125,10 +119,7 @@
                     </thead>
 
                     <tbody>
-                        <tr
-                            v-for="company in pendingCompanies"
-                            :key="company.id"
-                        >
+                        <tr v-for="company in pendingCompanies" :key="company.id" >
                             <td>{{ company.id }}</td>
                             <td>{{ company.name }}</td>
                             <td>{{ company.industry }}</td>

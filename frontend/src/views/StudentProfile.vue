@@ -51,9 +51,7 @@
                                 <textarea rows="5" class="form-control" v-model="student.about"></textarea>
                             </div>
                             <div class="d-grid">
-                                <button type="submit" class="btn btn-primary btn-lg" >
-                                    Save Changes
-                                </button>
+                                <button type="submit" class="btn btn-primary btn-lg" > Save Changes</button>
                             </div> 
                         </form> 
                     </div> 

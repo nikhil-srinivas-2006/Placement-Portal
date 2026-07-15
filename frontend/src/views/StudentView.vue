@@ -1,165 +1,99 @@
 <template>
     <div class="container py-5">
-
         <div class="row justify-content-center">
-
             <div class="col-lg-10">
-
                 <div class="card shadow-sm mb-4">
-
                     <div class="card-body">
-
                         <div class="d-flex justify-content-between align-items-center">
-
                             <div>
                                 <h2 class="fw-bold mb-1">
                                     {{ student.first_name }} {{ student.last_name }}
                                 </h2>
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
 
                 <div class="row">
-
-                    <!-- Left Column -->
                     <div class="col-lg-4">
-
                         <div class="card shadow-sm mb-4">
-
                             <div class="card-header">
                                 <h5 class="mb-0">Basic Information</h5>
                             </div>
-
                             <div class="card-body">
-
                                 <p>
                                     <strong>Age</strong><br>
                                     {{ student.age }}
                                 </p>
-
                                 <hr>
-
                                 <p>
                                     <strong>College</strong><br>
                                     {{ student.college }}
                                 </p>
-
                                 <hr>
-
                                 <p>
                                     <strong>Department</strong><br>
                                     {{ student.department }}
                                 </p>
-
                                 <hr>
-
                                 <p class="mb-0">
                                     <strong>CGPA</strong><br>
                                     {{ student.cgpa }}
                                 </p>
-
                             </div>
-
                         </div>
-
                     </div>
 
-                    <!-- Right Column -->
                     <div class="col-lg-8">
-
-                        <!-- Skills -->
                         <div class="card shadow-sm mb-4">
-
                             <div class="card-header">
                                 <h5 class="mb-0">Skills</h5>
                             </div>
-
                             <div class="card-body">
-
                                 <p class="mb-0">
                                     {{ student.skills }}
                                 </p>
-
                             </div>
-
                         </div>
 
-                        <!-- About -->
                         <div class="card shadow-sm">
-
                             <div class="card-header">
                                 <h5 class="mb-0">About</h5>
                             </div>
-
                             <div class="card-body">
-
                                 <p class="mb-0">
                                     {{ student.about }}
                                 </p>
-
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
                 <div class="card shadow-sm mt-4">
-    <div class="card-body">
-
-        <div class="d-flex justify-content-between">
-
-            <button
-                class="btn btn-outline-secondary"
-                @click.prevent="goBack"
-            >
-                ← Back
-            </button>
-
-            <div>
-
-                <button
-                    class="btn btn-success me-2"
-                    @click="acceptApplication"
-                    v-if="application && application.status === 'Pending' && role === 'company'"
-                >
+    <div class="card-body"> 
+        <div class="d-flex justify-content-between"> 
+            <button class="btn btn-outline-secondary" @click.prevent="goBack" > ← Back </button> 
+            <div> 
+                <button class="btn btn-success me-2" @click="acceptApplication" v-if="application && application.status === 'Pending' && role === 'company'">
                     ✓ Accept
                 </button>
 
-                <button
-                    class="btn btn-danger"
-                    @click="rejectApplication"
-                    v-if="application && application.status === 'Pending' && role === 'company'"
-                >
+                <button class="btn btn-danger" @click="rejectApplication" v-if="application && application.status === 'Pending' && role === 'company'">
                     ✗ Reject
-                </button>
-
-                <span
-                    v-else
-                    class="badge fs-6"
+                </button> 
+                <span v-else class="badge fs-6"
                     :class="application.status === 'Accepted'
                         ? 'text-bg-success'
                         : 'text-bg-danger'"
                 >
                     {{ application.status }}
-                </span>
-
-            </div>
-
-        </div>
-
+                </span> 
+            </div> 
+        </div> 
     </div>
+</div> 
+</div> 
+</div> 
 </div>
-
-            </div>
-
-        </div>
-
-    </div>
 </template>
 
 <script setup>

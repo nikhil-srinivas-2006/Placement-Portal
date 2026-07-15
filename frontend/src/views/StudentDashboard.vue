@@ -1,10 +1,7 @@
 <template>
-    <div class="container mt-4">
-
-        <div class="d-flex justify-content-between align-items-center ">
-
-            <h1 class="mb-4">Student Dashboard</h1>
-
+    <div class="container mt-4"> 
+        <div class="d-flex justify-content-between align-items-center "> 
+            <h1 class="mb-4">Student Dashboard</h1> 
         </div>
 
         <div class="row mb-4">
@@ -25,18 +22,15 @@
                         <h2 v-else>0</h2>
                     </div>
                 </div>
-            </div>
-
+            </div> 
         </div>
 
         <div class="card shadow-sm mb-4">
             <div class="card-header">
                 <h4 class="mb-0">Ongoing Drives</h4>
-            </div>
-
+            </div> 
             <div class="card-body">
-                <table class="table table-striped table-hover">
-
+                <table class="table table-striped table-hover"> 
                     <thead>
                         <tr>
                             <th>Company Name</th>
@@ -130,8 +124,6 @@ onMounted(async () => {
     })
     if(response.ok){
         drives.value = await response.json()
-        ongoing.value = drives.value.filter(drive => drive.active)
-        completed.value = drives.value.filter(drive => !drive.active)
     }
     const res = await fetch('http://127.0.0.1:5000/api/application/info', {
         method: "GET",
@@ -140,8 +132,15 @@ onMounted(async () => {
         }
     })
     applications.value = await res.json()
-    console.log(applications)
-})
+    const appliedDriveIds = applications.value.map(app => app.drive_id)
+    ongoing.value = drives.value.filter(
+        drive => drive.active && !appliedDriveIds.includes(drive.id)
+    )
+
+    completed.value = drives.value.filter(
+        drive => !drive.active
+    )
+    })
 
 const withdrawapplication = async(application_id) => {
     const confirmed = confirm("Are you sure you want to withdraw this application")

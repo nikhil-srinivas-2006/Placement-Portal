@@ -1,14 +1,10 @@
 <template>
     <div class="container py-4">
-
-        <!-- Heading -->
         <div class="mb-4">
             <h2 class="fw-bold">Placement Statistics</h2>
         </div>
 
-        <!-- Summary Cards -->
         <div class="row g-3">
-
             <div class="col-lg-3 col-md-6">
                 <div class="card bg-primary text-white shadow border-0">
                     <div class="card-body">
@@ -47,17 +43,11 @@
 
         </div>
 
-        <!-- Drive Statistics -->
         <div class="row mt-4 g-4">
-
             <div class="col-md-4">
                 <div class="card shadow-sm">
-                    <div class="card-header fw-bold">
-                        Drive Statistics
-                    </div>
-
+                    <div class="card-header fw-bold"> Drive Statistics  </div>
                     <div class="card-body">
-
                         <div class="d-flex justify-content-between mb-3">
                             <span>Active Drives</span>
                             <span class="badge text-bg-success">
@@ -81,42 +71,34 @@
                     <div class="card-header fw-bold">
                         Application Statistics
                     </div>
-
                     <div class="card-body">
-
                         <div class="d-flex justify-content-between mb-3">
                             <span>Pending</span>
                             <span class="badge text-bg-warning">
                                 {{ stats.pending }}
                             </span>
                         </div>
-
                         <div class="d-flex justify-content-between mb-3">
                             <span>Accepted</span>
                             <span class="badge text-bg-success">
                                 {{ stats.accepted }}
                             </span>
                         </div>
-
                         <div class="d-flex justify-content-between">
                             <span>Rejected</span>
                             <span class="badge text-bg-danger">
                                 {{ stats.rejected }}
                             </span>
                         </div>
-
                     </div>
                 </div>
             </div>
 
             <div class="col-md-4">
                 <div class="card shadow-sm">
-                    <div class="card-header fw-bold">
-                        Salary Statistics
-                    </div>
+                    <div class="card-header fw-bold"> Salary Statistics </div>
 
                     <div class="card-body">
-
                         <div class="d-flex justify-content-between mb-3">
                             <span>Highest Package</span>
                             <span class="fw-bold">
@@ -134,46 +116,32 @@
                     </div>
                 </div>
             </div>
-
         </div>
 
-        <!-- Chart Placeholders -->
         <div class="row mt-4 g-4">
 
             <div class="col-lg-6">
                 <div class="card shadow-sm h-100">
 
-                    <div class="card-header fw-bold">
-                        Applications by Status
-                    </div>
+                    <div class="card-header fw-bold">Applications by Status</div>
 
-                    <div class="card-body d-flex justify-content-center align-items-center"
-                        style="height:300px;">
-
+                    <div class="card-body d-flex justify-content-center align-items-center"style="height:300px;">
                         <canvas id="applicationChart"></canvas>
-
                     </div>
-
                 </div>
             </div>
 
             <div class="col-lg-6">
                 <div class="card shadow-sm h-100">
-
                     <div class="card-header fw-bold">
                         Drives Conducted Per Company
                     </div>
-
                     <div class="card-body d-flex justify-content-center align-items-center"
                         style="height:300px;">
-
                         <canvas id="companyChart"></canvas>
-
                     </div>
-
                 </div>
             </div>
-
         </div>
     </div>
 </template>

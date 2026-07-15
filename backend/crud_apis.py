@@ -202,6 +202,7 @@ class Drive_info(Resource):
                 'eligibility': drives.eligibility,
                 'salary': drives.salary,
                 'description': drives.description,
+                'deadline': drives.deadline,
                 'active': drives.active
             }), 200)
         else:
@@ -268,14 +269,15 @@ class Application_info(Resource):
             student = StudentInfo.query.filter_by(user_id=current_user.id).first()
             if student:
                 data = Application.query.filter_by(student_id=student.id).all()
-                
+ 
         else:
             if drive_id:
                 data = Application.query.filter_by(drive_id=drive_id).all()
             if application_id:
                 data = Application.query.filter_by(id=application_id).all()
         if not data:
-            return make_response(jsonify({'message': 'No applications found'}), 404)
+            lis = []
+            return make_response(jsonify(lis), 404)
         
         res = [{
             'id': application.id,
