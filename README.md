@@ -1,179 +1,145 @@
-# Placement Portal
+# Placement Portal Application
+
+A full-stack placement management system for colleges and recruiters. The platform connects students, companies, and administrators in one workflow for managing placement drives, applications, and placement analytics.
 
 ## Overview
 
-The Placement Portal is a web-based application that connects students, companies, and administrators on a single platform for campus recruitment.
+This project includes:
 
-The application supports three user roles:
+- A Flask backend that exposes REST APIs for authentication, user management, drives, applications, and statistics
+- A Vue 3 frontend for student, company, and admin dashboards
+- Role-based access for students, companies, and administrators
 
-* **Administrator**
+## Key Features
 
-  * Manage registered users
-  * Approve company registrations
-  * View placement statistics
-  * Monitor placement drives
+- User registration and login
+- Role-based access control
+- Student profile management
+- Company profile management
+- Placement drive creation and management
+- Job application submission and tracking
+- Application approval and rejection workflow
+- Placement statistics dashboard
 
-* **Company**
-
-  * Create and manage company profile
-  * Create placement drives
-  * View applicants
-  * Accept or reject applications
-
-* **Student**
-
-  * Create and update profile
-  * Browse placement drives
-  * Apply for jobs
-  * Track application status
-  * Withdraw applications
-
----
-
-## Technology Stack
+## Tech Stack
 
 ### Backend
-
-* Python
-* Flask
-* Flask-RESTful
-* Flask-SQLAlchemy
-* Flask-Security-Too
-* SQLite
+- Python 3.10+
+- Flask
+- Flask-RESTful
+- Flask-SQLAlchemy
+- Flask-Security-Too
+- SQLite
 
 ### Frontend
+- Vue 3
+- Vite
+- Pinia
+- Vue Router
+- Chart.js
 
-* Vue.js
-* Bootstrap 5
-* JavaScript
+## Project Structure
 
-### Other Libraries
+- backend/ - Flask API and database models
+- frontend/ - Vue frontend application
+- backend/api.yaml - API specification
 
-* Chart.js
-* Fetch API
+## Getting Started
 
----
-
-# Installation
-
-## Prerequisites
-
-Install the following software before running the project:
-
-* Python 3.10+
-* Node.js (v18 or above recommended)
-* npm
-
----
-
-# Backend Setup
-
-Navigate to the backend directory.
+### 1. Backend Setup
 
 ```bash
 cd backend
-```
-
-Create a virtual environment.
-
-```bash
 python -m venv venv
 ```
 
-Activate the virtual environment.
-
-### Windows
+On Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-Install the required packages.
+On macOS/Linux:
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the Flask application.
+Run the backend:
 
 ```bash
 python app.py
 ```
 
-The backend server starts at
+The API will be available at:
 
-```
+```text
 http://127.0.0.1:5000
 ```
 
----
+### 2. Frontend Setup
 
-# Frontend Setup
-
-Open another terminal.
-
-Navigate to the frontend directory.
+Open a second terminal and run:
 
 ```bash
 cd frontend
-```
-
-Install all dependencies.
-
-```bash
 npm install
-```
-
-Start the Vue development server.
-
-```bash
 npm run dev
 ```
 
-The frontend runs at
+The frontend will be available at:
 
-```
+```text
 http://localhost:5173
 ```
 
----
+## Default Credentials
 
-# Default Administrator Account
+When the application starts for the first time, an admin account is created automatically:
 
-An administrator account is automatically created when the application is run for the first time.
-
-Default credentials:
-
-```
+```text
 Username: admin
 Password: admin
 ```
 
-(Change these if you have configured different credentials.)
+## API Documentation
 
----
+The API contract is available in:
 
-# API Documentation
-
-The REST API specification is available in:
-
-```
-api.yaml
+```text
+backend/api.yaml
 ```
 
----
+## Deployment Notes
 
-# Features
+For a production deployment, consider the following:
 
-* User Authentication
-* Role-Based Authorization
-* Student Profile Management
-* Company Profile Management
-* Company Approval by Administrator
-* Placement Drive Management
-* Job Applications
-* Application Status Tracking
-* Accept/Reject Applications
-* Placement Statistics Dashboard
+- Replace SQLite with a managed database such as PostgreSQL or MySQL
+- Configure environment variables for secrets and configuration
+- Set up a proper reverse proxy and HTTPS certificate
+- Build the frontend for production:
 
----
+```bash
+cd frontend
+npm run build
+```
+
+## Contributing
+
+Contributions are welcome. To contribute:
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes and test them locally
+4. Submit a pull request with a clear description
+
+## Notes
+
+- The backend uses SQLite by default for local development.
+- The app is designed for development and demonstration purposes and can be extended for production deployment.
